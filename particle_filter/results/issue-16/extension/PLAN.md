@@ -1,0 +1,10 @@
+# Issue #16 · Owner-authorised state extension
+
+Recorded before the additional run on 14 December 2026. The 30-minute window starts at 07:03:49 UTC and ends at 07:33:49 UTC, including analysis and review. The [original protocol](../PLAN.md), [failed result](../README.md) and 512-particle evidence at PR #19 revision 4fd29737e72e6545d5aa9a169281b1edcf27d281 stand as recorded.
+
+The RMS within-history seed SD of the C probability fell from .3994 at 128 to .2041 at 256 and below .0001 at 512. The B result remained .0476 at 512. The owner authorised one more doubling to check whether the change between populations also stabilises.
+
+- Reuse the [512-particle panel](../panel/convergence.json), validated against its hashes and first-pass results. Run only N = 1,024. Use the same five root-disjoint development fits, corrected PR #18 likelihood, uniform cold start, 120 s half-life, immediate readings, bootstrap update and pre-cut ESS threshold N/2. Verify fitted coefficients and histories before filtering.
+- Preserve indices 0–11 in each of A, B and C. Use master 5701012 and exactly the [saved filter seeds](../panel/seeds.json), four per slot, coupled across N by the existing named streams. Filter workers receive training fits and public cases only.
+- Compare weighted cut probabilities component by component and mean unfinished DB work in seconds. Use RMS of 48 paired differences per condition, 144 pooled. Require every probability RMS ≤ .030 and every work RMS ≤ .010 s in each condition. Report the square root of mean within-history sample variance across four repeats separately. Inspect B's largest squared changes and C support at the first affected interval and through the cut, including ESS, resampling and ancestry.
+- On six workers the two 512 stages took 229 and 292 s. Linear projection gives 458–585 s plus about 90 s setup. Record wall time and process peak RSS. Stop if input identities disagree, evidence is invalid or projected time leaves insufficient review time. Stop at 1,024 regardless of result. No extra seeds, forecast runs, model changes or protected access. K = 64 remains unresolved and method lock stays withheld.
