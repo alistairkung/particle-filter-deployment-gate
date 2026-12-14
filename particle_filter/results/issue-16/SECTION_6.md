@@ -1,23 +1,26 @@
 ## Numerical stability of the particle filter
 
-We replayed 36 held-out development histories, 12 per operating condition, with four filter seeds. We doubled the particle count while holding the observations and seed assignments fixed. Each entry gives the largest root-mean-square change in a cut regime probability, followed by the RMS change in mean unfinished DB work in milliseconds. The limits were 0.030 and 10 ms in **every** condition.
+**Particle-state convergence failed.** We paired 36 held-out development histories, 12 per operating condition, across particle counts using the same four filter seeds per history. The original investigation stopped at 512 particles. Reduced seed variation under slow publishing motivated one separately authorised doubling to 1,024, covering state estimates only.
 
-| Likelihood and particles | Reference | Elevated background | Slow publisher | Result |
-|---|---:|---:|---:|---|
-| Original 128 → 256 | .009 / 3.4 | .073 / 9.0 | .438 / 14.9 | Fail |
-| Corrected 128 → 256 | .009 / 3.4 | .073 / 9.0 | .433 / 15.7 | Fail |
-| Corrected 256 → 512 | .005 / 2.3 | .051 / 8.9 | .204 / 6.7 | Fail |
+Each entry gives the largest root-mean-square change in a cut regime probability, followed by the RMS change in mean unfinished DB work in milliseconds. The limits were 0.030 and 10 ms in **every** condition. Pooling uses all 144 paired changes per component.
 
-At the second doubling, work estimates met the tolerance, but the inferred operating regime remained sensitive to particle count. Just two of the 48 slow-publisher comparisons switched from almost certain elevated demand to almost certain slow publishing. Those two switches account for essentially the entire probability change in that condition.
+| Likelihood and particles | Reference A | Elevated background B | Slow publisher C | Pooled | Result |
+|---|---:|---:|---:|---:|---|
+| Original 128 → 256 | .009 / 3.4 | .073 / 9.0 | .438 / 14.9 | .257 / 10.2 | Fail |
+| Corrected 128 → 256 | .009 / 3.4 | .073 / 9.0 | .433 / 15.7 | .254 / 10.7 | Fail |
+| Corrected 256 → 512 | .005 / 2.3 | .051 / 8.9 | .204 / 6.7 | .121 / 6.5 | Fail |
+| Corrected 512 → 1,024 | .002 / 1.5 | **.042** / 8.8 | <.0001 / 1.9 | .024 / 5.3 | Fail |
 
-![Two seeds on the same readings within each of two development histories](traces.png)
+![Probability changes across particle counts and variation across seeds in B and C](extension/convergence.png)
 
-*Two illustrative histories at 128 particles with the corrected likelihood. The top row shows the probability of elevated background demand (left) and slow publishing (right). The dotted line marks the pre-cut resampling threshold for effective sample size (ESS). The final row shows estimated unfinished DB work.*
+*The solid line compares each count with half as many particles. The dashed line summarises variation across seeds at a fixed count. The 0.030 limit applies to the solid line. Vertical scales differ.*
 
-In the right-hand example, earlier observations had ruled out slow publishing. When the backlog surged, one run concentrated almost all its weight on one slow-publisher particle. The other had no such particle at that update. Its weights were spread across many particles, yet it missed the change. ESS alone could not tell us whether the population represented the explanation the new observations supported.
+At the final doubling, both pooled measures fell within tolerance. Examining the conditions separately exposed the remaining instability. In B, the filter still disagreed over the relative probabilities of elevated and reference demand. The RMS within-history seed standard deviation fell from .0476 to .0358, but the paired change was .0416. Four histories accounted for about 81% of the squared probability change.
 
-The instability carried through to forecasts. With matched futures and independent repeat batches, the estimated RMS changes in conditional hold, promote and signed incremental risks from 256 to 512 particles were .079, .056 and .020. Separately, even with each posterior held fixed at 256 particles, 64 matched pairs produced RMS seed variation of .045, .058 and .054. All exceeded the .030 forecast tolerance.
+In C, two nearly complete switches from elevated demand to slow publishing accounted for almost all the 256-to-512 probability change. At 512 and 1,024 particles, all 48 runs favoured slow publishing from the first affected reading through the cut. Even at 1,024, median effective sample size at that reading was only 10.25. The [earlier traces](traces.png) illustrate why an estimate can be confident yet unstable. A sensor reading can only increase the weight of explanations that the particle population represents.
 
-**Method lock failed.** The correction improved backlog calibration given known states, but sequential errors persisted. More particles reduced some numerical errors without establishing a stable budget. These results cover a small synthetic development panel, four filter seeds and a restricted regime model. The examples were selected to explain large changes. Neither superiority over temporal history nor the value of history-specific work follows from this check.
+The earlier 256-to-512 comparison gave estimated RMS changes of .079, .056 and .020 in conditional hold, promote and signed incremental risk. Separately, at fixed 256-particle posteriors, 64 matched pairs produced RMS seed variation of .045, .058 and .054. All three exceeded the .030 forecast tolerance. No forecasts were made at 1,024.
 
-[Detailed results and reproducibility evidence](README.md)
+**Method lock remains withheld.** The likelihood correction improved conditional backlog calibration, but sequential errors persisted. Results describe four filter seeds on a small synthetic panel with restricted regimes. They cannot establish forecast superiority or eliminate the possibility of support loss on other histories.
+
+[Original investigation](README.md) · [Authorised extension and reproducibility evidence](extension/README.md)

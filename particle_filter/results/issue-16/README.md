@@ -1,5 +1,7 @@
 # Issue #16 · Particle-filter numerical stability
 
+> **Original investigation through 512 particles.** The separately authorised [extension to 1,024](extension/README.md) also failed the particle-state check in B. The original results and stopping decision follow.
+
 **FAIL for method lock.** Neither prespecified doubling passed. At 256 → 512 the mean unfinished DB work met the tolerance everywhere, but regime probabilities still failed in B and C. No particle count or forecast budget is locked. Calibration also remains open. Protected evaluation stays closed.
 
 [Section 6 summary](SECTION_6.md) · [Pre-run protocol](PLAN.md) · [Reproduction](REPRODUCE.md) · [Computed results](summary.json) · [Run manifest](panel/convergence.json)
