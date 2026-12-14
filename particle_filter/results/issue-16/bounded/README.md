@@ -15,11 +15,11 @@ Each cell shows the largest of the three regime-probability RMS changes and the 
 | 512 → 1,024 | .0023 / 1.55 | **.0416** / 8.83 | <.0001 / 1.91 | .0240 / 5.29 | Fail |
 | 1,024 → 2,048 | .0026 / 1.28 | .0276 / 5.33 | <.0001 / 1.65 | .0160 / 3.31 | Pass |
 
-The [original study](../README.md) and [first extension](../extension/README.md) each failed within their authorised ranges. The last row adds only 144 runs at 2,048. The driver verified the PR #18 model, five training inventories, fitted coefficients, readings, numerical environment and four filter seeds for each of the same 36 held-out histories. It paired each new cut state with the saved 1,024 state for the same history and repeat.
+The [original study](../README.md) and [first extension](../extension/README.md) each failed within their authorised ranges. The last row adds only 144 runs at 2,048. The driver verified the PR #18 model, five training inventories, fitted coefficients, readings, Python and numerical package versions and four filter seeds for each of the same 36 held-out histories. It paired each new cut state with the saved 1,024 state for the same history and repeat.
 
 ![Changes between counts and dispersion across four independent seeds in B and C](convergence.png)
 
-The B probability change cleared the limit by .0024. Its RMS within-history seed SD fell from .0358 to .0226 and the corresponding work dispersion fell from 6.25 to 2.55 ms. The seed estimates describe variation at fixed N. The paired change determines the verdict. Improvement was uneven. A's probability change rose slightly on the last doubling. All results are empirical on 12 histories per condition with four repeats each.
+The B probability change cleared the limit by .0024. Its RMS within-history seed SD fell from .0358 to .0226 and the corresponding work dispersion fell from 6.25 to 2.55 ms. At the candidate count, .0358 still exceeds .030 numerically. This describes variation across independent seeds at fixed N. The paired change determines the verdict. Improvement was uneven. A's probability change rose slightly on the last doubling. All results are empirical on 12 histories per condition with four repeats each.
 
 ## Where B still disagreed
 

@@ -2,6 +2,8 @@
 
 Use the [study environment](../../../README.md#run-the-development-experiment) from the repository root. Keep the earlier bundles in place. The [protocol](PLAN.md) was committed at `0b254cc` before filtering. The [manifest](panel/convergence.json) identifies the exact driver by SHA-256 and links to the [1,024 receipt](../extension/panel/convergence.json), which pins the [original corrected panel](../panel/convergence.json).
 
+The original launch set `VECLIB_MAXIMUM_THREADS=1` for Accelerate. The manifest records the six worker processes and package versions. It does not independently record the thread setting or measure active library threads.
+
 ## Verify retained results without simulation
 
 ```sh

@@ -82,3 +82,48 @@ def test_rejects_changed_evidence(tmp_path, key, value):
     save(path, read(path) | {key: value})
     with pytest.raises(ValueError, match="mismatch|stages|filtering time|candidate"):
         assess(folder)
+
+
+def test_inflight_timeout_stops_workers_and_keeps_completed_evidence(
+    monkeypatch, tmp_path
+):
+    from types import SimpleNamespace
+    from unittest.mock import MagicMock
+
+    pool, executor, alarms = MagicMock(), MagicMock(), MagicMock()
+    executor.return_value.__enter__.return_value = pool
+    monkeypatch.setattr(bounded_run, "ProcessPoolExecutor", executor)
+    monkeypatch.setattr(bounded_run, "signal", alarms)
+    monkeypatch.setattr(bounded_run, "time", SimpleNamespace(monotonic=lambda: 0))
+
+    # Use a matching environment without fitting models or starting workers.
+    prior = {}
+
+    def prepare(report):
+        for key in ("workers", "python", "packages"):
+            prior[key] = report[key]
+        return [], []
+
+    monkeypatch.setattr(bounded_run, "reference", lambda: prior)
+    monkeypatch.setattr(bounded_run.run, "_prepare", prepare)
+    monkeypatch.setattr(bounded_run.extend, "_check_inputs", lambda *_: None)
+
+    def interrupt(panel, prior):
+        panel.evidence("completed.json", [1])
+        handler = alarms.signal.call_args.args[1]
+        handler(alarms.SIGALRM, None)
+
+    monkeypatch.setattr(bounded_run, "compare", interrupt)
+    folder = tmp_path / "interrupted"
+    bounded_run.investigate(folder)
+
+    pool.kill_workers.assert_called_once_with()
+    armed, cancelled = alarms.setitimer.call_args_list
+    assert armed.args == (alarms.ITIMER_REAL, 3570)
+    assert cancelled.args == (alarms.ITIMER_REAL, 0)
+    alarms.signal.assert_called_with(alarms.SIGALRM, alarms.signal.return_value)
+    report = read(folder / "convergence.json")
+    assert report["status"] == "resource-limit"
+    assert report["state_candidate"] is None
+    assert "completed.json" in report["evidence_digests"]
+    assert read(folder / "completed.json") == [1]
