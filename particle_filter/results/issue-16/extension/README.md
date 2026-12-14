@@ -1,5 +1,7 @@
 # Authorised extension · 512 to 1,024 particles
 
+> Historical decision at the 1,024 ceiling. See the [subsequent state check](../bounded/README.md) for the first passing comparison.
+
 **Particle-state convergence — FAIL.** In elevated background demand (B), the largest RMS change in a cut regime probability fell from .0507 on the preceding doubling to .0416. The limit is .030 in every condition. Pooling hides this failure. Work passed in all three conditions. No particle budget is established.
 
 [Protocol recorded before execution](PLAN.md) · [Reproduce](REPRODUCE.md) · [Run manifest](panel/convergence.json) · [Numerical summary](summary.json) · [Original failed investigation](../README.md) · [Section 6](../SECTION_6.md)

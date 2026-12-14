@@ -20,6 +20,10 @@ def plot(folder, output):
     seed = original["seed_rms"] | latest["seed_rms"]
     change = {n: row["rms"] for n, row in original["doublings"].items()}
     change[1024] = latest["rms"]
+    plot_series(seed, change, output)
+
+
+def plot_series(seed, change, output):
     x = np.arange(len(seed))
     fig, axes = plt.subplots(1, 2, figsize=(9.4, 3.9))
     fig.subplots_adjust(left=0.075, right=0.975, top=0.77, bottom=0.21, wspace=0.22)
@@ -56,7 +60,11 @@ def plot(folder, output):
             label="RMS change from previous N",
         )
         ax.set_xticks(x, [f"{n:,}" for n in seed])
-        ax.set(xlabel="Particles (N)", ylim=(-0.04 * ymax, ymax), xlim=(-0.15, 3.15))
+        ax.set(
+            xlabel="Particles (N)",
+            ylim=(-0.04 * ymax, ymax),
+            xlim=(-0.15, x[-1] + 0.15),
+        )
         ax.set_yticks(np.linspace(0, ymax, 6))
     handles, labels = axes[0].get_legend_handles_labels()
     fig.legend(
