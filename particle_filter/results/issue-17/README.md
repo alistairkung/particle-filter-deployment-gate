@@ -24,6 +24,8 @@ Positive differences below favour the full pipeline. The 95% percentile interval
 | Temporal history minus full | −.002901 | [−.017461, +.011308] |
 | Regime-conditional work minus full | +.000962 | [+.000198, +.001736] |
 
+Review found that the prespecified bootstrap seed and the original development seed allocator start from the same underlying random sequence. The filter and forecast draws themselves use distinct named streams. A separate bootstrap stream, added as an audit after review, gave [−.017682, +.011895] and [+.000193, +.001748] on the same frozen forecasts. Both interpretations were unchanged. Future locked runs should separate allocation and resampling streams explicitly.
+
 The primary contrast favoured the filter in reference demand (A) and temporal history under elevated demand (B) and slow publishing (C). The most striking action discrepancy was in B, where hold Brier was .25045 for the filter and .16703 for temporal history. Pooled promotion Brier, the primary absolute-risk metric, was .18518 and .17788 respectively. Neither superiority nor equivalence follows from the primary interval.
 
 Across the panel the filter predicted .292 hold risk against .417 observed, and .615 promote risk against .722 observed. For the 19 histories at or below their training-fold pending median, the mean hold forecast was .316 against .526 observed. Above the median it was .265 against .294 on 17 histories. These are descriptive differences with sparse bins. The [appendix](APPENDIX.md) covers both actions for all six predictors and links to the complete fixed-decile counts.
@@ -51,7 +53,7 @@ Three of these four ablation estimates had the opposite sign to the main estimat
 | C | <.00001 | 69.1 | 66.4 |
 | Pooled | .19251 | 52.4 | 58.6 |
 
-The training mean uses the evaluator's true regime only for this diagnostic. The controller never receives it. Among nominal publishers, the larger of P(A) and P(B) identified 12/12 A and 7/12 B histories. In C the regime was easy to distinguish, yet the work estimate was less accurate than the regime mean. A lower pooled work error can coexist with little measurable improvement in the final deployment forecast. Imperfect inference, weak sensitivity of the endpoint to initial work and limited precision remain plausible explanations.
+The training mean uses the evaluator's true regime only for this diagnostic. The controller never receives it. Among nominal publishers, the larger of P(A) and P(B) identified 12/12 A and 7/12 B histories. Temporal history identified all 24 nominal histories on this panel. Its work RMSE was 55.8 ms overall, compared with 52.4 ms for the full filter and 58.8 ms for the ablated estimate. In C the regime was easy to distinguish, yet the work estimate was less accurate than the regime mean. A lower pooled work error can coexist with little measurable improvement in the final deployment forecast. Imperfect inference, weak sensitivity of the endpoint to initial work and limited precision remain plausible explanations.
 
 ![Posterior regime probabilities and estimated work for the first held-out history per condition](traces.png)
 

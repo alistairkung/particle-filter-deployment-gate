@@ -71,6 +71,37 @@ def appendix(summary):
                 for group in ("all", "low", "high", "unavailable")
             ]
             lines.append(f"| {label} | {action} | " + " | ".join(cells) + " |")
+    lines += [
+        "",
+        "## Hidden-state estimates",
+        "",
+        "Entries give multiclass Brier / unfinished-work RMSE (ms). "
+        "The ablated estimate averages the three training-fold work means using the inferred regime probabilities.",
+        "",
+        "| Method | All | A | B | C |",
+        "|---|---:|---:|---:|---:|",
+    ]
+    for method, label in METHODS.items():
+        cells = []
+        for z in ("all", "A", "B", "C"):
+            scores = populations[z]["models"][method]
+            brier = scores["regime_brier"]
+            value = "<.00001" if brier < 0.00001 else f"{brier:.5f}"
+            cells.append(f"{value} / {1000 * scores['posterior_work_rmse_s']:.1f}")
+        lines.append(f"| {label} | " + " | ".join(cells) + " |")
+    lines += [
+        "",
+        "## Nominal publisher discrimination",
+        "",
+        "Counts show which of A and B received greater probability, retaining ties.",
+        "",
+        "| Method | True A · A / B / tie | True B · A / B / tie |",
+        "|---|---:|---:|",
+    ]
+    for method, label in METHODS.items():
+        counts = summary["nominal"][method]
+        cells = [" / ".join(map(str, counts[z])) for z in "AB"]
+        lines.append(f"| {label} | {cells[0]} | {cells[1]} |")
     return "\n".join(lines) + "\n"
 
 

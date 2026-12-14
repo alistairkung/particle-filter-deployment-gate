@@ -49,3 +49,29 @@ Each cell shows the number of histories, mean prediction and observed fraction. 
 | Oldest age | promote | 36 · 0.698 / 0.722 | 19 · 0.766 / 0.737 | 17 · 0.623 / 0.706 | — |
 | Current snapshot | hold | 36 · 0.388 / 0.417 | 19 · 0.475 / 0.526 | 17 · 0.292 / 0.294 | — |
 | Current snapshot | promote | 36 · 0.693 / 0.722 | 19 · 0.754 / 0.737 | 17 · 0.626 / 0.706 | — |
+
+## Hidden-state estimates
+
+Entries give multiclass Brier / unfinished-work RMSE (ms). The ablated estimate averages the three training-fold work means using the inferred regime probabilities.
+
+| Method | All | A | B | C |
+|---|---:|---:|---:|---:|
+| Temporal history | 0.11569 / 55.8 | 0.13104 / 23.3 | 0.21592 / 67.9 | 0.00011 / 64.8 |
+| Full PF | 0.19251 / 52.4 | 0.00035 / 17.8 | 0.57717 / 56.1 | <.00001 / 69.1 |
+| Regime-conditional work | 0.19251 / 58.8 | 0.00035 / 32.3 | 0.57717 / 70.1 | <.00001 / 66.4 |
+| Action prior | 0.66667 / 58.2 | 0.66667 / 34.6 | 0.66667 / 68.7 | 0.66667 / 65.2 |
+| Oldest age | 0.31520 / 59.0 | 0.44588 / 36.7 | 0.49667 / 69.1 | 0.00306 / 65.7 |
+| Current snapshot | 0.25214 / 55.8 | 0.32753 / 26.3 | 0.42832 / 65.9 | 0.00056 / 65.6 |
+
+## Nominal publisher discrimination
+
+Counts show which of A and B received greater probability, retaining ties.
+
+| Method | True A · A / B / tie | True B · A / B / tie |
+|---|---:|---:|
+| Temporal history | 12 / 0 / 0 | 0 / 12 / 0 |
+| Full PF | 12 / 0 / 0 | 5 / 7 / 0 |
+| Regime-conditional work | 12 / 0 / 0 | 5 / 7 / 0 |
+| Action prior | 0 / 0 / 12 | 0 / 0 / 12 |
+| Oldest age | 12 / 0 / 0 | 7 / 5 / 0 |
+| Current snapshot | 12 / 0 / 0 | 3 / 9 / 0 |

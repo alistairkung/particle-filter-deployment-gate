@@ -81,3 +81,43 @@ def test_reject_invalid_records_even_with_new_file_hashes(tmp_path, file):
     save(panel / "convergence.json", report)
     with pytest.raises(ValueError, match="cells|seeds|trace"):
         evaluate.evaluate(panel)
+
+
+@pytest.mark.parametrize("field", ["elapsed_s", "setup_s", "parent_peak_mib"])
+def test_invalid_run_measurements(tmp_path, field):
+    panel = shutil.copytree(ROOT / "panel", tmp_path / "panel")
+    receipt = panel / "convergence.json"
+    save(receipt, read(receipt) | {field: 0})
+    with pytest.raises(ValueError, match="timing or memory"):
+        evaluate.evaluate(panel)
+
+
+def test_invalid_early_trace_reading():
+    row = read(ROOT / "panel/steps.json")[0]
+    row[0]["end_ns"] = row[1]["end_ns"]
+    with pytest.raises(ValueError, match="trace"):
+        evaluate._weighted_cut(row)
+
+
+def test_all_state_estimates_and_separate_bootstrap_audit():
+    result = evaluate.evaluate(ROOT / "panel")
+    for z, group in result["comparison"]["populations"].items():
+        for model in group["models"].values():
+            assert 0 <= model["regime_brier"] <= 2
+            assert 0 <= model["posterior_work_rmse_s"] < np.inf
+        full = group["models"]["full"]
+        assert full["posterior_work_rmse_s"] == pytest.approx(
+            result["state"][z]["work_rmse_s"]
+        )
+        assert group["models"]["ablated"]["regime_brier"] == full["regime_brier"]
+    assert result["nominal"]["prior"] == {"A": [0, 0, 12], "B": [0, 0, 12]}
+    assert result["bootstrap_audit"]["seed"] != compare.SEED
+
+
+@pytest.mark.parametrize("field", ["fold", "predictions"])
+def test_mismatched_out_of_fold_direct_predictions_are_rejected(field):
+    row = {"predictions": {"history": {"hold": 0, "promote": 0}}}
+    saved = {"fold": 1, "predictions": {"prior": {"hold": 1, "promote": 0}}}
+    row["predictions"]["prior"] = row["predictions"]["history"]
+    with pytest.raises(ValueError, match="Direct"):
+        evaluate._direct_estimates(saved, row, 0 if field == "fold" else 1)
