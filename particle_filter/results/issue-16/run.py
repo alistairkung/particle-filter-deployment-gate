@@ -9,6 +9,9 @@ import platform
 import sys
 import time
 
+import numpy as np
+
+from particle_filter.forecast import forecast
 from particle_filter.validation import convergence, development
 from particle_filter.validation.panel_execution import (
     Panel,
@@ -28,6 +31,7 @@ WORKERS = 6
 SEED = 5701012
 COUNTS = (128, 256, 512)
 BATCHES = ("coupled-loss", "coupled-repeat")
+PAIRS = 64
 
 
 def _prepare(report):
@@ -87,13 +91,50 @@ def _filter(panel):
     return posteriors
 
 
+def _initialise(fits, cases):
+    initialise_worker(fits, cases, None)
+    global _forecast_fits
+    _forecast_fits = [fits[case.fold] for case in cases]
+
+
+def _paired_cells(job):
+    slot, posterior, seed, ablated = job
+    fit = _forecast_fits[slot]
+    result = forecast(
+        posterior,
+        fit.closure,
+        pairs=PAIRS,
+        seed=seed,
+        work_by_regime=fit.cut_work_ns if ablated else None,
+    )
+    return result, peak_rss_mib()
+
+
+def _risk_panel(
+    panel, posteriors, name, purpose, estimate, *, fixed=False, ablated=False
+):
+    # Match convergence._risk_panel's seed pairing but retain each Forecast.
+    jobs = [
+        (slot, posteriors[4 * slot + (0 if fixed else repeat)], seed, ablated)
+        for slot, batch in enumerate(panel.seeds(purpose, 4))
+        for repeat, seed in enumerate(batch)
+    ]
+    draws, elapsed = panel.run(name, _paired_cells, jobs, estimate=estimate)
+    panel.evidence(f"cells-{name}.json", [asdict(draw) for draw in draws])
+    risks = np.array([(p.hold, p.promote, p.delta) for p in draws]).reshape(3, 12, 4, 3)
+    panel.evidence(
+        f"{name}.json",
+        dict(action_order=["hold", "promote", "increment"], risks=risks.tolist()),
+    )
+    return risks, elapsed
+
+
 def _forecast(panel, posteriors, pair_seconds):
-    estimate = pair_seconds * 144 * 64 / WORKERS
+    estimate = pair_seconds * 144 * PAIRS / WORKERS
     for label in ("full", "ablated"):
-        risks, estimate = convergence._risk_panel(
+        risks, estimate = _risk_panel(
             panel,
             posteriors[256],
-            64,
             ablated=label == "ablated",
             fixed=True,
             name=f"fixed-{label}-64",
@@ -103,12 +144,9 @@ def _forecast(panel, posteriors, pair_seconds):
         panel.report["seed_variation"][label] = convergence.rollout_variation(risks)
     for purpose in BATCHES:
         for n in COUNTS:
-            _, estimate = convergence._risk_panel(
+            _, estimate = _risk_panel(
                 panel,
                 posteriors[n],
-                64,
-                ablated=False,
-                fixed=False,
                 name=f"{purpose}-{n}",
                 purpose=purpose,
                 estimate=estimate,
@@ -147,6 +185,8 @@ def run(output):
         validation_sha256=VALIDATION,
         driver_sha256=file_hash(__file__),
         seed=SEED,
+        pairs=PAIRS,
+        particle_counts=COUNTS,
         workers=WORKERS,
         host=platform.platform(),
         python=platform.python_version(),
@@ -160,7 +200,7 @@ def run(output):
         fits, cases = _prepare(report)
         report["setup_s"] = time.monotonic() - start
         with ProcessPoolExecutor(
-            WORKERS, initializer=initialise_worker, initargs=(fits, cases, None)
+            WORKERS, initializer=_initialise, initargs=(fits, cases)
         ) as pool:
             panel = Panel(pool, report, output, start + 3600, SEED)
             _measure(panel, fits, cases)
