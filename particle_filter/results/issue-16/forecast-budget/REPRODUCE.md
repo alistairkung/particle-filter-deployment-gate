@@ -32,3 +32,5 @@ cmp "$RUN/repeat.json" "$B/summary.json"
 ```
 
 Allow about two hours at the measured rates. Use a fresh destination. Compare evidence digests as well as summaries. Wall time and peak RSS will vary and plot bytes can depend on fonts. The driver records requested thread limits and package versions. It leaves partial evidence after a resource stop. A partial receipt cannot be used by the complete-results analysis.
+
+The receipt field `decision` covers only the fixed-posterior test. A later time limit can leave that field at PASS while the particle-count comparison is incomplete. Treat the overall investigation as inconclusive unless the run completed and, for a selected K, `sensitivity_complete` is true. This run completed both parts.

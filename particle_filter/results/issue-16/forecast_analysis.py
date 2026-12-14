@@ -136,11 +136,17 @@ def _sensitivity(folder, report, k):
     }
 
 
+def _ordered_checks(report):
+    """Canonical manifest keys are text. Plot and report K in numerical order."""
+    return sorted(
+        (int(key), checks) for key, checks in report["seed_variation"].items()
+    )
+
+
 def assess(folder):
     report = _receipt(folder)
     fixed = {}
-    for key, recorded in report["seed_variation"].items():
-        k = int(key)
+    for k, recorded in _ordered_checks(report):
         fixed[k] = {
             label: rollout_variation(
                 analyse.risks_from_cells(folder, f"fixed-{label}-{k}", k)

@@ -141,3 +141,24 @@ def test_time_limit_preserves_partial_evidence_without_a_selection(
     assert report["status"] == "resource-limit" and report["decision"] == "INCONCLUSIVE"
     assert report["candidate_k"] is None and not report["sensitivity_complete"]
     assert read(folder / "partial.json") == [1]
+
+
+@pytest.mark.parametrize("count", [None, -1, 257, True, 1.5])
+def test_invalid_reconstruction_count_is_rejected(tmp_path, count):
+    from analyse import risks_from_cells
+
+    filename = "cells-fixed-full-256.json"
+    rows = read(BUNDLE / "panel" / filename)
+    if count is None:
+        del rows[0]["fallbacks"]
+    else:
+        rows[0]["fallbacks"] = count
+    save(tmp_path / filename, rows)
+    with pytest.raises(ValueError, match="fallback count"):
+        risks_from_cells(tmp_path, "fixed-full-256", 256)
+
+
+def test_optional_third_budget_follows_512_in_report_order():
+    checks = {"1024": {}, "256": {}, "512": {}}
+    ordered = analysis._ordered_checks({"seed_variation": checks})
+    assert [k for k, _ in ordered] == [256, 512, 1024]

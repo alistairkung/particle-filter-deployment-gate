@@ -208,6 +208,9 @@ def filter_seed_variance(first, repeat):
 
 def risks_from_cells(folder, name, pairs):
     cells = read(folder / f"cells-{name}.json")
+    for row in cells:
+        if type(row.get("fallbacks")) is not int or not 0 <= row["fallbacks"] <= pairs:
+            raise ValueError(f"Invalid reconstruction fallback count in {name}")
     counts = np.array(
         [
             (row["hold_only"], row["promote_only"], row["both"], row["neither"])
