@@ -2,7 +2,7 @@
 
 At the 60-second decision cut, this study estimates the chance of a write-SLO breach if Java traffic stays at 25% or increases to 60%. The forecast reports both probabilities and their signed difference, promote minus hold. Implementation and development validation are authorised. Generating or accessing the 300 protected roots requires successful development validation, locked methods, verified runtime and separate owner approval.
 
-**Current development result.** The issue #15 correction improved the held-out slow-publisher backlog tail. Conditional-delay and serial-residual discrepancies remain. Method lock is withheld. [Issue #15 calibration evidence](results/issue-15/README.md) · [Original results, uncertainty intervals and a worked forecast](results/development/README.md)
+**Current development result.** Both particle doublings through 512 failed the regime-probability checks. At 64 matched pairs, all three forecast outputs exceeded the seed-variation tolerance on fixed posteriors. The slow-publisher correction improved conditional backlog calibration. Delay and serial-residual discrepancies remain. Method lock is withheld. [Issue #16 stability results](results/issue-16/README.md) · [Section 6 summary](results/issue-16/SECTION_6.md) · [Issue #15 calibration evidence](results/issue-15/README.md) · [Original results, uncertainty intervals and a worked forecast](results/development/README.md)
 
 ## Follow one observation
 

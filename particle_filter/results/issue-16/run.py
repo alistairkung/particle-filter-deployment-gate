@@ -72,12 +72,13 @@ def _prepare(report):
 
 def _filter(panel):
     posteriors = {}
+    previous = None
     estimate = 106.2
     for n in COUNTS:
         runs, states, elapsed = convergence._particle_panel(panel, n, estimate=estimate)
         panel.evidence(f"steps-{n}.json", [[asdict(s) for s in p.steps] for p in runs])
         posteriors[n] = runs
-        if n != COUNTS[0]:
+        if previous is not None:
             panel.report["particle_change"][str(n)] = convergence.particle_change(
                 previous, states
             )
