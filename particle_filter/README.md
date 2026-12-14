@@ -6,6 +6,8 @@ At the 60-second decision cut, this study estimates the chance of a write-SLO br
 
 [Forecast budget](results/issue-16/forecast-budget/README.md) · [Issue #16 state findings](results/issue-16/bounded/README.md) · [Appendix tables](results/issue-16/bounded/APPENDIX.md) · [Initial stability results](results/issue-16/README.md) · [Section 6 summary](results/issue-16/SECTION_6.md) · [Issue #15 calibration evidence](results/issue-15/README.md) · [Original results, uncertainty intervals and a worked forecast](results/development/README.md)
 
+**Development forecast comparison.** With 1,024 particles and 256 matched pairs, the primary temporal-minus-full signed MSE difference was −.00290 (95% paired interval −.01746 to +.01131). The small advantage over regime-conditional work in the main comparison changed sign across separate forecast batches. [Issue #17 results](results/issue-17/README.md) · [Scores and calibration](results/issue-17/APPENDIX.md)
+
 ## Follow one observation
 
 1. **Read the outbox.** A five-second reading carries a measurement interval and a delivery time. The controller can use it from delivery onwards. An empty outbox has oldest age zero. When no publication marks completed, median completed delay is undefined. [Frozen public reading contract](../simulator/observations.py)
