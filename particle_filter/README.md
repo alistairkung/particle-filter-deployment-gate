@@ -2,9 +2,9 @@
 
 At the 60-second decision cut, this study estimates the chance of a write-SLO breach if Java traffic stays at 25% or increases to 60%. The forecast reports both probabilities and their signed difference, promote minus hold. Implementation and development validation are authorised. Generating or accessing the 300 protected roots requires successful development validation, locked methods, verified runtime and separate owner approval.
 
-**Current development result.** The first passing state comparison was 1,024 → 2,048 particles. The smaller count, 1,024, is the development candidate. Elevated background demand had the largest changes at .0276 RMS probability and 5.33 ms RMS unfinished work. Method lock remains withheld. The previous 64-pair forecast check failed, and delay and serial-residual discrepancies remain.
+**Current development result.** The first passing state comparison was 1,024 → 2,048 particles. The smaller count, 1,024, is the development candidate. Elevated background demand had the largest changes at .0276 RMS probability and 5.33 ms RMS unfinished work. The pooled forecast checks passed at 256 and 512 matched pairs, giving a common development budget of 256. The earlier 64-pair check failed. Delay and serial-residual discrepancies remain and method lock is withheld.
 
-[Issue #16 findings](results/issue-16/bounded/README.md) · [Appendix tables](results/issue-16/bounded/APPENDIX.md) · [Initial stability results](results/issue-16/README.md) · [Section 6 summary](results/issue-16/SECTION_6.md) · [Issue #15 calibration evidence](results/issue-15/README.md) · [Original results, uncertainty intervals and a worked forecast](results/development/README.md)
+[Forecast budget](results/issue-16/forecast-budget/README.md) · [Issue #16 state findings](results/issue-16/bounded/README.md) · [Appendix tables](results/issue-16/bounded/APPENDIX.md) · [Initial stability results](results/issue-16/README.md) · [Section 6 summary](results/issue-16/SECTION_6.md) · [Issue #15 calibration evidence](results/issue-15/README.md) · [Original results, uncertainty intervals and a worked forecast](results/development/README.md)
 
 ## Follow one observation
 

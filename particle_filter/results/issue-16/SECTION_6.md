@@ -20,6 +20,21 @@ The two difficult conditions illustrate different problems. In C, small populati
 
 In B, both reference and elevated demand retained positive probability at the cut in the final comparison. Estimates still differed in how much weight to give each. Pooled results would have hidden B's failure at 512 → 1,024. On the last doubling, the B probability change fell just inside tolerance and the RMS seed standard deviation fell from .0358 to .0226. One paired estimate still moved from .615 to .538. The condition average gives no guarantee for a particular history.
 
-**Method lock remains withheld.** The likelihood correction improved conditional backlog calibration, while sequential discrepancies persisted. The earlier 256-to-512 comparison gave estimated RMS changes of .079, .056 and .020 in conditional hold, promote and signed incremental risk. Separately, with fixed 256-particle posteriors, 64 matched pairs gave RMS forecast seed variation of .045, .058 and .054. All exceeded .030. Neither extension ran forecasts. Agreement on cut states on this small synthetic panel cannot establish physical accuracy, forecast stability or an advantage over temporal history.
+### Forecast-pair stability
 
-[Appendix tables](bounded/APPENDIX.md) · [Development findings and traces](bounded/README.md) · [Original investigation](README.md) · [First extension](extension/README.md)
+The earlier 64-pair check failed with 256 particles. At the candidate 1,024 particles, we held one posterior fixed per history and drew four independent forecast batches per setting. Full and regime-conditional work forecasts shared seeds. The revised schedule began at 256 pairs because inverse-square-root scaling from the earlier results suggested 128 would be insufficient.
+
+| Matched pairs | Work source | Hold | Promote | Signed increment |
+|---:|---|---:|---:|---:|
+| 256 | Full | .02235 | .02838 | .02871 |
+| 256 | Regime-conditional | .02271 | .02835 | .02877 |
+| 512 | Full | .01751 | .01982 | .01909 |
+| 512 | Regime-conditional | .01749 | .02015 | .01945 |
+
+**Both forecasts passed at 256 and 512 pairs.** Each pooled RMS within-history seed SD was below .030. We therefore selected 256 pairs for development. Some condition estimates still exceeded .030, including promote risk in A and C. Four batches provide limited precision. At 256 pairs, simulation noise added an estimated .000824 and .000827 to expected signed MSE for full and ablated forecasts respectively.
+
+At 256 pairs we also doubled the particle count from 1,024 to 2,048 with coupled forecast draws. Mean signed-risk loss changed by −.000016 and −.000781 across two independent batches, against repeat SDs of .001419 and .001278. These small changes provide little evidence of a consistent improvement. A numerically repeatable estimate can still be biased by the observation model.
+
+**Method lock remains withheld.** The likelihood correction improved conditional backlog calibration while sequential discrepancies persisted. Agreement on this small synthetic panel cannot establish physical accuracy or an advantage over temporal history.
+
+[State appendix](bounded/APPENDIX.md) · [Forecast appendix](forecast-budget/APPENDIX.md) · [Forecast findings and plot](forecast-budget/README.md) · [State findings and traces](bounded/README.md) · [Original investigation](README.md) · [First extension](extension/README.md)
