@@ -206,8 +206,11 @@ def filter_seed_variance(first, repeat):
     return _by_condition(x * y * seeds / (seeds - 1))
 
 
-def _risks(folder, name):
+def risks_from_cells(folder, name, pairs):
     cells = read(folder / f"cells-{name}.json")
+    for row in cells:
+        if type(row.get("fallbacks")) is not int or not 0 <= row["fallbacks"] <= pairs:
+            raise ValueError(f"Invalid reconstruction fallback count in {name}")
     counts = np.array(
         [
             (row["hold_only"], row["promote_only"], row["both"], row["neither"])
@@ -218,12 +221,16 @@ def _risks(folder, name):
         counts.shape != (144, 4)
         or counts.dtype.kind not in "iu"
         or (counts < 0).any()
-        or not (counts.sum(axis=1) == PAIRS).all()
+        or not (counts.sum(axis=1) == pairs).all()
     ):
         raise ValueError(f"Invalid paired counts in {name}")
     hold, promote, both, _ = counts.T
-    values = np.column_stack((hold + both, promote + both, promote - hold)) / PAIRS
-    risks = values.reshape(3, 12, 4, 3)
+    values = np.column_stack((hold + both, promote + both, promote - hold)) / pairs
+    return values.reshape(3, 12, 4, 3)
+
+
+def _risks(folder, name):
+    risks = risks_from_cells(folder, name, PAIRS)
     data = read(folder / f"{name}.json")
     if data["action_order"] != ["hold", "promote", "increment"] or not np.array_equal(
         data["risks"], risks
