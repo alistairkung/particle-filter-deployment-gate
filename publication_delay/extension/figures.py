@@ -116,10 +116,88 @@ def _histories(data):
     return fig
 
 
+def _forecasts():
+    fixed = read(EXTENSION / "budget-audit.json")["fixed"]
+    results = read(EXTENSION / "analysis/summary.json")["comparison"]
+    fig = Figure(figsize=(11, 4.6), layout="constrained")
+    left, right = fig.subplots(1, 2, gridspec_kw={"width_ratios": [1, 1.12]})
+    for i, (variant, color) in enumerate((("full", NEW), ("ablated", BASE))):
+        for j, k in enumerate(("256", "512")):
+            values = fixed[k][variant]["pooled_rms"]
+            left.scatter(
+                np.arange(3) + (i - 0.5) * 0.12,
+                values,
+                marker="o" if j == 0 else "s",
+                facecolors=color if j == 0 else "white",
+                edgecolors=color,
+                s=48,
+                lw=1.6,
+                label=f"{variant.title()} · {k}",
+                zorder=3,
+            )
+    left.axhline(0.03, ls="--", color="#333A44", lw=1)
+    left.annotate(
+        "0.0299868",
+        xy=(0.94, 0.0299868124),
+        xytext=(0.9, 0.0322),
+        ha="center",
+        fontsize=9,
+        arrowprops=dict(arrowstyle="-", color=NEW),
+    )
+    left.set(
+        xticks=[0, 1, 2],
+        xticklabels=["Hold", "Promote", "Increment"],
+        xlim=(-0.42, 2.42),
+        ylim=(0.014, 0.034),
+        ylabel="Pooled RMS of batch SD",
+    )
+    left.legend(loc="lower center", ncols=2, frameon=False, fontsize=8)
+    left.set_title(
+        "Forecast variability against the .030 limit",
+        loc="left",
+        fontsize=11,
+        weight="bold",
+    )
+    _clean(left)
+    labels = ["Temporal − D0", "Temporal − D2", "D0 − D2", "Ablated − D2"]
+    for i, name in enumerate(("D0_primary", "primary", "D0_minus_D2", "ablation")):
+        row = results[name]
+        color = BASE if i == 0 else NEW
+        right.plot(row["interval"], [-i, -i], lw=2.4, color=color)
+        right.scatter(row["gain"], -i, s=44, color=color, zorder=3)
+        right.text(
+            row["gain"],
+            -i + 0.2,
+            f"{row['gain']:+.5f}",
+            ha="center",
+            color=color,
+            bbox=dict(facecolor="white", edgecolor="none", pad=1.5),
+            fontsize=9,
+        )
+    right.axvline(0, ls="--", color="#333A44", lw=1)
+    right.set(
+        yticks=-np.arange(4),
+        yticklabels=labels,
+        ylim=(-3.5, 0.68),
+        xlim=(-0.019, 0.019),
+        xlabel="Signed increment MSE difference",
+    )
+    right.set_title(
+        "Paired 95% intervals on 36 histories", loc="left", fontsize=11, weight="bold"
+    )
+    right.spines[["top", "left", "right"]].set_visible(False)
+    right.tick_params(axis="y", length=0)
+    fig.suptitle(
+        "Numerical precision and development forecast contrasts", weight="bold"
+    )
+    return fig
+
+
 def render(folder):
     folder.mkdir(parents=True, exist_ok=False)
     data = read(EXTENSION / "state-audit.json")
     _stability(data).savefig(folder / "stability.png", dpi=180)
+    _forecasts().savefig(folder / "forecasts.png", dpi=180)
     _histories(data).savefig(folder / "histories.png", dpi=180)
 
 

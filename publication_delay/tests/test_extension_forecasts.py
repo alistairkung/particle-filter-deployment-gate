@@ -73,3 +73,68 @@ def test_reconstruct_fixed_forecast_noise_and_reject_missing_pair(tmp_path):
     save(tmp_path / "cells-fixed-ablated-512.json", rows)
     with pytest.raises(ValueError):
         fixed_checks(tmp_path)
+
+
+def test_budget_audit_permits_exactly_256_and_pairs_four_seeds_in_slot_order():
+    from publication_delay.extension.continuation import candidate, assemble
+
+    assert candidate() == 256
+    first = [4 * i for i in range(36)]
+    other = [i for i in range(144) if i % 4]
+    assert assemble(first, other) == list(range(144))
+    with pytest.raises(ValueError):
+        assemble(first, other[:-1])
+
+
+def test_compare_reference_and_candidate_on_shared_independent_bootstrap():
+    from publication_delay.extension.scoring import paired_scores, reference
+
+    rows = reference()
+    for row in rows:
+        p = row["predictions"]
+        p["D0"] = p["full"]
+        p["D0-ablated"] = p["ablated"]
+    summary = paired_scores(rows)
+    assert summary["primary"]["gain"] == pytest.approx(-0.002901, abs=0.000001)
+    assert summary["ablation"]["gain"] == pytest.approx(0.000962, abs=0.000001)
+    assert summary["D0_minus_D2"]["gain"] == 0
+    assert summary["D0_minus_D2"]["interpretation"] == "degenerate"
+    assert summary["D0_primary"] == summary["primary"]
+    assert summary["D0_ablation"] == summary["ablation"]
+    assert paired_scores(rows[::-1])["primary"] == summary["primary"]
+
+
+def test_join_rejects_corrupt_paired_counts_or_state():
+    from publication_delay.extension.scoring import estimates
+
+    state = dict(
+        mean_work_s=0.02,
+        regime_probabilities=[0.0, 1.0, 0.0],
+        regime_counts=[0, 2048, 0],
+    )
+    cells = dict(hold_only=1, promote_only=3, both=6, neither=246, fallbacks=0)
+    p = estimates(cells, cells, state, [0.1, 0.2, 0.3])
+    assert p["full"]["hold"] == 7 / 256
+    assert p["full"]["promote"] == 9 / 256
+    assert p["ablated"]["mean_work_s"] == 0.2
+    for bad in (dict(cells, both=5), dict(cells, fallbacks=1)):
+        with pytest.raises(ValueError):
+            estimates(cells, bad, state, [0.1, 0.2, 0.3])
+    with pytest.raises(ValueError):
+        estimates(
+            cells, cells, dict(state, regime_counts=[0, 1024, 0]), [0.1, 0.2, 0.3]
+        )
+
+
+def test_retained_forecast_and_figure_reconstruction(tmp_path):
+    from publication_delay.extension.inputs import EXTENSION
+    from publication_delay.extension.scoring import score
+    from publication_delay.extension.figures import render
+    from telemetry_sufficiency.custody import read
+
+    folder = tmp_path / "scores"
+    score(EXTENSION / "forecast", folder)
+    for name in ("joined.json", "summary.json"):
+        assert read(folder / name) == read(EXTENSION / "analysis" / name)
+    render(tmp_path / "images")
+    assert (tmp_path / "images/forecasts.png").read_bytes().startswith(b"\x89PNG")
