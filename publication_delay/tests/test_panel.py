@@ -1,0 +1,76 @@
+import numpy as np
+import pytest
+
+
+def test_sequential_log_probability_conditions_on_actual_age_and_delay():
+    from publication_delay.panel import observed_log
+
+    rows = {
+        "age_band_2": (1, 0.7),
+        "delay_band_1_given_age_2": (0, 0.8),
+        "delay_band_2_given_age_2": (1, 0.2),
+    }
+    assert observed_log(rows) == pytest.approx(np.log(0.2))
+    with pytest.raises(ValueError):
+        observed_log({"delay_band_1_given_age_1": (1, 0.0)})
+
+
+def test_state_comparison_checks_each_condition_and_true_cut_support():
+    from publication_delay.panel import provisional, state_scores
+
+    rows = []
+    for z in range(3):
+        for i in range(2):
+            p = np.eye(3)[z].tolist()
+            rows.append(
+                dict(
+                    condition="ABC"[z],
+                    work=0.05,
+                    steps=[
+                        dict(
+                            regime_probabilities=p,
+                            mean_work_s=0.04,
+                            ess=250,
+                            unique_ancestors=22,
+                            max_weight=0.03,
+                        )
+                    ]
+                    * 12,
+                )
+            )
+    result = state_scores(rows)
+    assert result["all"]["accuracy"] == 1
+    assert result["B"]["rmse_ms"] == pytest.approx(10.0)
+    assert result["A"]["brier"] == 0
+    assert provisional(result, result, [0.01, 0.05])
+    assert not provisional(result, result, [-0.01, 0.05])
+    other = state_scores(rows)
+    for field, value in (("rmse_ms", 22.0), ("brier", 0.031), ("lost_at_cut", 2)):
+        revised = {**other, "B": {**other["B"], field: value}}
+        assert not provisional(result, revised, [0.01, 0.05])
+
+
+def test_candidate_reloads_saved_fold_fits_and_paired_d0_traces():
+    from publication_delay.panel import fitted_delay, panel_inputs
+
+    roots, seeds, steps = panel_inputs()
+    assert len(roots) == len(seeds) == len(steps) == 36
+    assert len(set(seeds)) == 36
+    for name, count in (("D0", 1), ("D2", 3)):
+        fit = fitted_delay(0, name)
+        assert len(fit.laws) == count
+        assert all(np.all(np.diff(law.cutpoints) > 0) for law in fit.laws)
+
+
+def test_paired_validation_preserves_root_level_variation():
+    from publication_delay.panel import paired_gain
+
+    rows = [
+        dict(condition=z, key=f"{z}{i}", logs=[0.0] * 12)
+        for z in "ABC"
+        for i in range(2)
+    ]
+    changed = [dict(r, logs=[-1.0] * 12) for r in rows]
+    assert paired_gain(rows, changed) == (-1.0, [-1.0, -1.0])
+    with pytest.raises(ValueError):
+        paired_gain(rows, changed[::-1])
