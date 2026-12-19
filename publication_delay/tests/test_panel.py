@@ -74,3 +74,23 @@ def test_paired_validation_preserves_root_level_variation():
     assert paired_gain(rows, changed) == (-1.0, [-1.0, -1.0])
     with pytest.raises(ValueError):
         paired_gain(rows, changed[::-1])
+
+
+def test_audit_requires_positive_gain_and_separates_flag_bootstrap():
+    from publication_delay.audit import confirmed, flag_seed
+
+    assert not confirmed(
+        dict(gain=float("nan"), interval=[0.01, 0.03], provisional=True)
+    )
+    assert not confirmed(dict(gain=0.0, interval=[0.01, 0.03], provisional=True))
+    assert confirmed(dict(gain=0.02, interval=[0.01, 0.03], provisional=True))
+    seeds = [flag_seed(f) for f in range(5)]
+    assert len(set(seeds)) == 5
+    assert not set(seeds).intersection({570112, 57012501, 57012503})
+
+
+def test_audit_requires_completed_traces_before_assessing_selection(tmp_path):
+    from publication_delay.audit import audit
+
+    with pytest.raises(FileNotFoundError):
+        audit(tmp_path)
