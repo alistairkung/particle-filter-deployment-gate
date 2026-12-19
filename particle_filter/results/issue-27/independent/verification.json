@@ -1,0 +1,113 @@
+{
+  "absolute_tolerance": 1e-12,
+  "bootstrap_indices_sha256": {
+    "bootstrap": "09c278cf66cb7aa99602c37c28e43c16fb4532c7d172b4c80e368bdc2dff97d0",
+    "bootstrap-audit": "aae74e8b9ec9bb4952625fdb6800b08a83cd024b3fd552cba1c8493cc2af4206"
+  },
+  "calibration_bins": 2560,
+  "deadline_windows": 2400,
+  "filter_diagnostics": {
+    "120-A": {
+      "fallbacks": 0,
+      "median_cut_ancestors": 541.5,
+      "min_cut_ancestors": 144,
+      "min_ess": 15.197431792913786,
+      "zero_support": []
+    },
+    "120-B": {
+      "fallbacks": 0,
+      "median_cut_ancestors": 372.5,
+      "min_cut_ancestors": 21,
+      "min_ess": 1.1268733887978872,
+      "zero_support": []
+    },
+    "120-C": {
+      "fallbacks": 0,
+      "median_cut_ancestors": 24.0,
+      "min_cut_ancestors": 2,
+      "min_ess": 1.281335705979175,
+      "zero_support": [
+        [
+          "C003",
+          -25
+        ],
+        [
+          "C003",
+          -20
+        ],
+        [
+          "C062",
+          -25
+        ],
+        [
+          "C062",
+          -20
+        ]
+      ]
+    },
+    "240-A": {
+      "fallbacks": 0,
+      "median_cut_ancestors": 564.5,
+      "min_cut_ancestors": 125,
+      "min_ess": 25.77537337637423,
+      "zero_support": []
+    },
+    "240-B": {
+      "fallbacks": 0,
+      "median_cut_ancestors": 375.0,
+      "min_cut_ancestors": 10,
+      "min_ess": 1.0912200067305984,
+      "zero_support": []
+    },
+    "240-C": {
+      "fallbacks": 0,
+      "median_cut_ancestors": 13.0,
+      "min_cut_ancestors": 2,
+      "min_ess": 1.0379032201824114,
+      "zero_support": [
+        [
+          "C062",
+          -25
+        ],
+        [
+          "C062",
+          -20
+        ]
+      ]
+    },
+    "60-A": {
+      "fallbacks": 0,
+      "median_cut_ancestors": 518.5,
+      "min_cut_ancestors": 135,
+      "min_ess": 55.17794444084765,
+      "zero_support": []
+    },
+    "60-B": {
+      "fallbacks": 0,
+      "median_cut_ancestors": 353.0,
+      "min_cut_ancestors": 34,
+      "min_ess": 4.861874752666723,
+      "zero_support": []
+    },
+    "60-C": {
+      "fallbacks": 0,
+      "median_cut_ancestors": 44.0,
+      "min_cut_ancestors": 3,
+      "min_ess": 1.8892940805693124,
+      "zero_support": [
+        [
+          "C062",
+          -25
+        ]
+      ]
+    }
+  },
+  "forecast_cells": 4800,
+  "forecast_pairs": 307200,
+  "freeze": "898eb0f979a9d29886d598172c2059b3ada62527d4bd73c590eb017c796759db",
+  "joined": "29306052011e363c818c7655f2b6063240459906c3778ded49861881a0d9ee56",
+  "matched_histories": 300,
+  "matched_outcome_replay": true,
+  "occupied_bins": 752,
+  "unique_physical_keys": 7449600
+}
