@@ -86,3 +86,27 @@ def test_audit_reconstructs_the_failed_doubling_and_equal_count_controls():
         0.6063, abs=0.001
     )
     assert result["candidate"] is None
+
+
+def test_continuation_requires_a_verified_2048_nomination():
+    from publication_delay.extension.sequential import eligible, screen
+
+    assert len(eligible()) == 36
+    state = dict(brier=0.1, rmse_ms=50, lost_at_cut=0)
+    base = dict.fromkeys("ABC", state)
+    assert screen(base, base, 0.02, [0.01, 0.04])
+    assert not screen(base, base, -0.01, [0.01, 0.04])
+    assert not screen(base, base, 0.02, [-0.01, 0.04])
+    assert not screen(base, {**base, "B": dict(state, brier=0.14)}, 0.02, [0.01, 0.04])
+    assert not screen(base, {**base, "C": dict(state, rmse_ms=61)}, 0.02, [0.01, 0.04])
+
+
+def test_evidence_figures_are_exclusive_and_cover_both_doublings(tmp_path):
+    from publication_delay.extension.figures import render
+
+    folder = tmp_path / "figures"
+    render(folder)
+    for name in ("stability", "histories"):
+        assert (folder / f"{name}.png").read_bytes().startswith(b"\x89PNG")
+    with pytest.raises(FileExistsError):
+        render(folder)
