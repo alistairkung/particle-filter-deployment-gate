@@ -2,7 +2,7 @@
 
 **Research complete · 300 independent histories · Superiority inconclusive**
 
-During a Ruby-to-Java migration, would increasing Java traffic from 25% to 60% raise the risk of a write-latency breach? We compared a particle filter that infers shared database contention with temporal logistic regression using the same available transactional outbox readings.
+During a Ruby-to-Java migration, can a particle filter predict the change in write-latency breach risk from raising Java traffic from 25% to 60% more accurately than temporal logistic regression? Both methods had access to the same transactional outbox readings. The filter used them to infer shared database contention.
 
 On 100 unseen simulated histories per operating condition, incremental-risk mean squared error was **0.212253 for temporal regression** and **0.212557 for the full D2 filter**. The paired difference, temporal minus D2, was **−0.000304** with a 95% interval of **[−0.005406, +0.005030]**. The study established neither superiority nor equivalence. History-specific unfinished work had no established forecasting benefit. Production readiness remains unestablished.
 

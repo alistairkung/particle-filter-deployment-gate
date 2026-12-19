@@ -1,6 +1,8 @@
 # Final research verification
 
-**19 December 2026 · Archive checks only.** Use a full Git checkout with the original commits. Run the blocks independently from the repository root with CPython 3.14.0 in the [pilot environment](../feasibility_pilot/README.md), [numerical lock](../feasibility_pilot/requirements.lock) and [storage lock](../requirements-storage.lock). Matching platform, libraries and fonts matter for byte comparisons. The evaluation is finished. No new histories, model fits, forecast batches or evaluator replay are needed.
+**19 December 2026 · Verification of completed research.** The first two command blocks check the independent and development archives without fitting, simulation or replay. The optional third block exercises software fixtures. None runs the independent experiment.
+
+Use a full Git checkout with the original commits. Run the blocks independently from the repository root with CPython 3.14.0 in the [pilot environment](../feasibility_pilot/README.md), [numerical lock](../feasibility_pilot/requirements.lock) and [storage lock](../requirements-storage.lock). Matching platform, libraries and fonts matter for byte comparisons.
 
 [Scientific conclusions](FINAL_RESEARCH_SUMMARY.md) · [Report sources](REPORT_EVIDENCE.md) · [Original execution receipts](../particle_filter/results/issue-27/independent/REVIEWS.md)
 
@@ -10,7 +12,7 @@
 |---|---|
 | Simulator v1 | [Merge aa48b7a](https://github.com/alistairkung/particle-filter-deployment-gate/commit/aa48b7aabb2113be41eeba787b4c49af601f8c00) · simulator tree `b55c0faa35cd04b0a0f2e851a84b13ef34de0dd5` |
 | D2 adoption | [PR #26](https://github.com/alistairkung/particle-filter-deployment-gate/pull/26) · `92029223dcdc8579fb79baac1e73bbce6c894456` |
-| Prospective amendment | [137d508](https://github.com/alistairkung/particle-filter-deployment-gate/commit/137d508) preceded fitting, rehearsal, freeze and access. [Issue #24](https://github.com/alistairkung/particle-filter-deployment-gate/issues/24) was superseded. Its suspended proposal remains at local `2cb1761`. |
+| Prospective amendment | [137d508](https://github.com/alistairkung/particle-filter-deployment-gate/commit/137d508d3a776fc012bb520c2eb1c6f6fe1539b3) preceded final fitting, rehearsal, freeze and access. [Issue #24](https://github.com/alistairkung/particle-filter-deployment-gate/issues/24) was superseded. Its suspended proposal remains at local `2cb1761`. |
 | Executable and full-development fits | [3c14527](https://github.com/alistairkung/particle-filter-deployment-gate/commit/3c14527f36879943cd12c6e7d0ddd0b5c414483c) · tree `6efef7dc7887f0c8e13091ebb71041083bb5a8da` |
 | Fitted payload | SHA-256 `073dea99c912c1cf8e59e90049d6adf915fdd0a8e5770e2427cf04493a4f8b5a` · [component identities](../particle_filter/results/issue-27/METHOD_LOCK.md) |
 | Approved freeze | [a7b09f2c1bba06afc1f43e32e509f3ca3ff808a5](https://github.com/alistairkung/particle-filter-deployment-gate/commit/a7b09f2c1bba06afc1f43e32e509f3ca3ff808a5) · [manifest](../particle_filter/results/issue-27/freeze.json) SHA-256 `898eb0f979a9d29886d598172c2059b3ada62527d4bd73c590eb017c796759db` |
@@ -111,9 +113,9 @@ The [36-history rehearsal](../particle_filter/results/issue-27/RUNTIME.md) took 
 
 Group the [prediction records](../particle_filter/results/issue-27/evaluation/predictions/) by first letter of the key. Sum `payload.data.seconds` fields beginning `filter-` or `forecast-` before rounding. Each history has three filters and four forecasts. Workers overlapped. Condition totals are accumulated task times and cannot be interpreted as elapsed wall time.
 
-## Repository checks
+## Optional repository tests
 
-Use separate Python processes for the main and pilot suites to avoid simulator import conflicts. In the same environment as the independent archive block, set `P` to the absolute interpreter path and `R` to the independent results directory as shown below. The selection excludes the 19 parametrised cases that would fit models. Remaining tests use fixtures, original development inputs and retained evidence. No independent simulation is invoked.
+These software tests include small simulations, replay of existing development cases and fixture forecasts. They do not simulate protected histories or refit models. Stop after the first two blocks for archive-only verification. For the tests, use separate Python processes for the main and pilot suites to avoid simulator import conflicts. The selection excludes 19 cases that call model fitting.
 
 ```sh
 export PYTHONPATH=. VECLIB_MAXIMUM_THREADS=1 OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1
