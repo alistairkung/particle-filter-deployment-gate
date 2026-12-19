@@ -1,0 +1,13 @@
+{
+  "development_histories": 36,
+  "identical_payloads": {
+    "bootstrap": "0dde45dc1201a90a23f36b1e71be9bb9da394695da0434dbda11af92fae6c135",
+    "bootstrap-audit": "23de7b5593569b2b99ff144e082029ec1bda8472943bfe8a0eff39ede9968f1b",
+    "report": "90ff1d7fbd5846c86cb1556feeb376e1587d22abecd8bb9fedb796613afb3b5f",
+    "streams": "4a0150a0c08da13a237e04adfc69472d014144a89104bc3accb281a7146139aa",
+    "summary": "ed94cbbd97237004ec779470a78d956555e450b590c961716fbba6a7ff034507"
+  },
+  "matched_action_windows": 288,
+  "preserved_predictions": 35,
+  "repeated_prediction": "C011"
+}
