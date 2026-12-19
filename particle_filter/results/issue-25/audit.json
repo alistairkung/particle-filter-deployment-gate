@@ -1,0 +1,806 @@
+{
+  "temporal": {
+    "A": {
+      "accuracy": 1.0,
+      "nominal_hits": 12,
+      "brier": 0.1310410525532568,
+      "rmse_ms": 23.30953938694749
+    },
+    "B": {
+      "accuracy": 1.0,
+      "nominal_hits": 12,
+      "brier": 0.21592296474696657,
+      "rmse_ms": 67.9400221284874
+    },
+    "C": {
+      "accuracy": 1.0,
+      "nominal_hits": 0,
+      "brier": 0.00010580905363117208,
+      "rmse_ms": 64.77264978936515
+    },
+    "all": {
+      "accuracy": 1.0,
+      "nominal_hits": 24,
+      "brier": 0.11568994211795149,
+      "rmse_ms": 55.84107626107851
+    }
+  },
+  "eligible": "D2",
+  "panel": "32cee8a80f31e5324892fc7ea96a786c010febaa6b557e0fecc462caf322c18e",
+  "D0": {
+    "scores": {
+      "A": {
+        "accuracy": 1.0,
+        "brier": 0.0003482329088043523,
+        "ess_median": 613.7025295008764,
+        "ess_min": 221.89463718674216,
+        "lost_after_onset": 0,
+        "lost_at_cut": 0,
+        "max_weight": 0.02495311762891856,
+        "min_cut_ancestors": 225,
+        "n": 12,
+        "nominal_count": 12,
+        "nominal_hits": 12,
+        "rmse_ms": 17.78364131130955
+      },
+      "B": {
+        "accuracy": 0.5833333333333334,
+        "brier": 0.5771695674327829,
+        "ess_median": 576.3174481991864,
+        "ess_min": 8.069165207776704,
+        "lost_after_onset": 0,
+        "lost_at_cut": 0,
+        "max_weight": 0.27794792997189066,
+        "min_cut_ancestors": 32,
+        "n": 12,
+        "nominal_count": 12,
+        "nominal_hits": 7,
+        "rmse_ms": 56.10415739981073
+      },
+      "C": {
+        "accuracy": 1.0,
+        "brier": 1.8666910055096376e-30,
+        "ess_median": 768.181922109931,
+        "ess_min": 1.004262364272854,
+        "lost_after_onset": 0,
+        "lost_at_cut": 0,
+        "max_weight": 0.9978756035389227,
+        "min_cut_ancestors": 2,
+        "n": 12,
+        "nominal_count": 0,
+        "nominal_hits": 0,
+        "rmse_ms": 69.113794594346
+      },
+      "all": {
+        "accuracy": 0.8611111111111112,
+        "brier": 0.1925059334471958,
+        "ess_median": 641.0053779560681,
+        "ess_min": 1.004262364272854,
+        "lost_after_onset": 0,
+        "lost_at_cut": 0,
+        "max_weight": 0.9978756035389227,
+        "min_cut_ancestors": 2,
+        "n": 36,
+        "nominal_count": 24,
+        "nominal_hits": 19,
+        "rmse_ms": 52.41072084685697
+      }
+    },
+    "flags": [
+      {
+        "regime": "A",
+        "quantity": "backlog_tail",
+        "direction": "overprediction",
+        "folds": [
+          1,
+          3,
+          4
+        ]
+      },
+      {
+        "regime": "A",
+        "quantity": "delay_band_1_given_age_1",
+        "direction": "overprediction",
+        "folds": [
+          0,
+          4
+        ]
+      },
+      {
+        "regime": "A",
+        "quantity": "delay_band_1_given_age_2",
+        "direction": "overprediction",
+        "folds": [
+          0,
+          3,
+          4
+        ]
+      },
+      {
+        "regime": "A",
+        "quantity": "delay_band_4_given_age_2",
+        "direction": "overprediction",
+        "folds": [
+          0,
+          1,
+          3
+        ]
+      },
+      {
+        "regime": "A",
+        "quantity": "delay_band_4_given_age_3",
+        "direction": "overprediction",
+        "folds": [
+          0,
+          2,
+          3
+        ]
+      },
+      {
+        "regime": "A",
+        "quantity": "delay_band_4_given_age_4",
+        "direction": "overprediction",
+        "folds": [
+          0,
+          2,
+          3
+        ]
+      },
+      {
+        "regime": "A",
+        "quantity": "mark_tail",
+        "direction": "overprediction",
+        "folds": [
+          0,
+          1,
+          3,
+          4
+        ]
+      },
+      {
+        "regime": "B",
+        "quantity": "age_band_1",
+        "direction": "overprediction",
+        "folds": [
+          0,
+          1
+        ]
+      },
+      {
+        "regime": "B",
+        "quantity": "delay_band_4_given_age_3",
+        "direction": "overprediction",
+        "folds": [
+          1,
+          4
+        ]
+      },
+      {
+        "regime": "B",
+        "quantity": "mark_pit_lag1",
+        "direction": "negative",
+        "folds": [
+          1,
+          4
+        ]
+      },
+      {
+        "regime": "C",
+        "quantity": "age_band_7",
+        "direction": "overprediction",
+        "folds": [
+          0,
+          3
+        ]
+      },
+      {
+        "regime": "C",
+        "quantity": "delay_band_3_given_age_5",
+        "direction": "overprediction",
+        "folds": [
+          0,
+          4
+        ]
+      },
+      {
+        "regime": "C",
+        "quantity": "delay_band_4_given_age_5",
+        "direction": "underprediction",
+        "folds": [
+          0,
+          3
+        ]
+      },
+      {
+        "regime": "C",
+        "quantity": "delay_band_5_given_age_5",
+        "direction": "overprediction",
+        "folds": [
+          0,
+          3
+        ]
+      },
+      {
+        "regime": "C",
+        "quantity": "delay_band_7_given_age_8",
+        "direction": "underprediction",
+        "folds": [
+          0,
+          1,
+          3
+        ]
+      },
+      {
+        "regime": "C",
+        "quantity": "delay_band_8_given_age_8",
+        "direction": "overprediction",
+        "folds": [
+          0,
+          1,
+          3
+        ]
+      },
+      {
+        "regime": "C",
+        "quantity": "empty",
+        "direction": "overprediction",
+        "folds": [
+          1,
+          3,
+          4
+        ]
+      },
+      {
+        "regime": "C",
+        "quantity": "mark_tail",
+        "direction": "overprediction",
+        "folds": [
+          0,
+          1,
+          4
+        ]
+      }
+    ],
+    "historical_flags": [
+      {
+        "direction": "overprediction",
+        "folds": [
+          1,
+          3,
+          4
+        ],
+        "quantity": "backlog_tail",
+        "regime": "A"
+      },
+      {
+        "direction": "overprediction",
+        "folds": [
+          0,
+          4
+        ],
+        "quantity": "delay_band_1_given_age_1",
+        "regime": "A"
+      },
+      {
+        "direction": "overprediction",
+        "folds": [
+          0,
+          3,
+          4
+        ],
+        "quantity": "delay_band_1_given_age_2",
+        "regime": "A"
+      },
+      {
+        "direction": "overprediction",
+        "folds": [
+          0,
+          1,
+          3
+        ],
+        "quantity": "delay_band_4_given_age_2",
+        "regime": "A"
+      },
+      {
+        "direction": "overprediction",
+        "folds": [
+          0,
+          2,
+          3
+        ],
+        "quantity": "delay_band_4_given_age_3",
+        "regime": "A"
+      },
+      {
+        "direction": "overprediction",
+        "folds": [
+          0,
+          2,
+          3
+        ],
+        "quantity": "delay_band_4_given_age_4",
+        "regime": "A"
+      },
+      {
+        "direction": "overprediction",
+        "folds": [
+          0,
+          1,
+          3,
+          4
+        ],
+        "quantity": "mark_tail",
+        "regime": "A"
+      },
+      {
+        "direction": "overprediction",
+        "folds": [
+          0,
+          1
+        ],
+        "quantity": "age_band_1",
+        "regime": "B"
+      },
+      {
+        "direction": "overprediction",
+        "folds": [
+          1,
+          4
+        ],
+        "quantity": "delay_band_4_given_age_3",
+        "regime": "B"
+      },
+      {
+        "direction": "negative",
+        "folds": [
+          1,
+          4
+        ],
+        "quantity": "mark_pit_lag1",
+        "regime": "B"
+      },
+      {
+        "direction": "overprediction",
+        "folds": [
+          0,
+          3
+        ],
+        "quantity": "age_band_7",
+        "regime": "C"
+      },
+      {
+        "direction": "overprediction",
+        "folds": [
+          0,
+          4
+        ],
+        "quantity": "delay_band_3_given_age_5",
+        "regime": "C"
+      },
+      {
+        "direction": "underprediction",
+        "folds": [
+          0,
+          3
+        ],
+        "quantity": "delay_band_4_given_age_5",
+        "regime": "C"
+      },
+      {
+        "direction": "overprediction",
+        "folds": [
+          0,
+          3
+        ],
+        "quantity": "delay_band_5_given_age_5",
+        "regime": "C"
+      },
+      {
+        "direction": "underprediction",
+        "folds": [
+          0,
+          1,
+          3
+        ],
+        "quantity": "delay_band_7_given_age_8",
+        "regime": "C"
+      },
+      {
+        "direction": "overprediction",
+        "folds": [
+          0,
+          1,
+          3
+        ],
+        "quantity": "delay_band_8_given_age_8",
+        "regime": "C"
+      },
+      {
+        "direction": "overprediction",
+        "folds": [
+          1,
+          3,
+          4
+        ],
+        "quantity": "empty",
+        "regime": "C"
+      },
+      {
+        "direction": "overprediction",
+        "folds": [
+          0,
+          1,
+          4
+        ],
+        "quantity": "mark_tail",
+        "regime": "C"
+      }
+    ],
+    "log_by_generating_regime": {
+      "A": -0.8046443025441137,
+      "B": -1.1963664501866391,
+      "C": -0.35089551114168455
+    }
+  },
+  "D2": {
+    "scores": {
+      "A": {
+        "accuracy": 1.0,
+        "brier": 0.0007723403779793763,
+        "ess_median": 662.8577407665736,
+        "ess_min": 160.17821687383122,
+        "lost_after_onset": 0,
+        "lost_at_cut": 0,
+        "max_weight": 0.027203630018099258,
+        "min_cut_ancestors": 222,
+        "n": 12,
+        "nominal_count": 12,
+        "nominal_hits": 12,
+        "rmse_ms": 17.518590544291335
+      },
+      "B": {
+        "accuracy": 0.6666666666666666,
+        "brier": 0.5222139493934482,
+        "ess_median": 589.0340994451356,
+        "ess_min": 11.814085933951162,
+        "lost_after_onset": 0,
+        "lost_at_cut": 0,
+        "max_weight": 0.1789510785549422,
+        "min_cut_ancestors": 39,
+        "n": 12,
+        "nominal_count": 12,
+        "nominal_hits": 8,
+        "rmse_ms": 59.373552786284755
+      },
+      "C": {
+        "accuracy": 1.0,
+        "brier": 1.2665226228345536e-30,
+        "ess_median": 776.4072881186598,
+        "ess_min": 2.9474912434645977,
+        "lost_after_onset": 0,
+        "lost_at_cut": 0,
+        "max_weight": 0.42205466691754734,
+        "min_cut_ancestors": 3,
+        "n": 12,
+        "nominal_count": 0,
+        "nominal_hits": 0,
+        "rmse_ms": 68.98510583501613
+      },
+      "all": {
+        "accuracy": 0.8888888888888888,
+        "brier": 0.17432876325714255,
+        "ess_median": 665.9609964485792,
+        "ess_min": 2.9474912434645977,
+        "lost_after_onset": 0,
+        "lost_at_cut": 0,
+        "max_weight": 0.42205466691754734,
+        "min_cut_ancestors": 3,
+        "n": 36,
+        "nominal_count": 24,
+        "nominal_hits": 20,
+        "rmse_ms": 53.51343947144696
+      }
+    },
+    "flags": [
+      {
+        "regime": "A",
+        "quantity": "backlog_tail",
+        "direction": "overprediction",
+        "folds": [
+          1,
+          3,
+          4
+        ]
+      },
+      {
+        "regime": "A",
+        "quantity": "delay_band_1_given_age_1",
+        "direction": "overprediction",
+        "folds": [
+          0,
+          4
+        ]
+      },
+      {
+        "regime": "A",
+        "quantity": "delay_band_1_given_age_2",
+        "direction": "overprediction",
+        "folds": [
+          0,
+          1,
+          3,
+          4
+        ]
+      },
+      {
+        "regime": "A",
+        "quantity": "delay_band_4_given_age_4",
+        "direction": "overprediction",
+        "folds": [
+          0,
+          2,
+          3
+        ]
+      },
+      {
+        "regime": "A",
+        "quantity": "mark_tail",
+        "direction": "overprediction",
+        "folds": [
+          0,
+          1,
+          3,
+          4
+        ]
+      },
+      {
+        "regime": "B",
+        "quantity": "age_band_1",
+        "direction": "overprediction",
+        "folds": [
+          0,
+          1
+        ]
+      },
+      {
+        "regime": "B",
+        "quantity": "delay_band_4_given_age_3",
+        "direction": "overprediction",
+        "folds": [
+          1,
+          4
+        ]
+      },
+      {
+        "regime": "B",
+        "quantity": "mark_pit_lag1",
+        "direction": "negative",
+        "folds": [
+          1,
+          4
+        ]
+      },
+      {
+        "regime": "C",
+        "quantity": "age_band_7",
+        "direction": "overprediction",
+        "folds": [
+          0,
+          3
+        ]
+      },
+      {
+        "regime": "C",
+        "quantity": "delay_band_4_given_age_5",
+        "direction": "underprediction",
+        "folds": [
+          0,
+          3
+        ]
+      },
+      {
+        "regime": "C",
+        "quantity": "delay_band_5_given_age_5",
+        "direction": "overprediction",
+        "folds": [
+          0,
+          3
+        ]
+      },
+      {
+        "regime": "C",
+        "quantity": "delay_band_7_given_age_8",
+        "direction": "underprediction",
+        "folds": [
+          0,
+          1,
+          3
+        ]
+      },
+      {
+        "regime": "C",
+        "quantity": "delay_band_8_given_age_8",
+        "direction": "overprediction",
+        "folds": [
+          0,
+          1,
+          3
+        ]
+      },
+      {
+        "regime": "C",
+        "quantity": "empty",
+        "direction": "overprediction",
+        "folds": [
+          0,
+          1,
+          3,
+          4
+        ]
+      },
+      {
+        "regime": "C",
+        "quantity": "mark_tail",
+        "direction": "overprediction",
+        "folds": [
+          0,
+          1,
+          4
+        ]
+      }
+    ],
+    "historical_flags": [
+      {
+        "direction": "overprediction",
+        "folds": [
+          1,
+          3,
+          4
+        ],
+        "quantity": "backlog_tail",
+        "regime": "A"
+      },
+      {
+        "direction": "overprediction",
+        "folds": [
+          0,
+          4
+        ],
+        "quantity": "delay_band_1_given_age_1",
+        "regime": "A"
+      },
+      {
+        "direction": "overprediction",
+        "folds": [
+          0,
+          1,
+          3,
+          4
+        ],
+        "quantity": "delay_band_1_given_age_2",
+        "regime": "A"
+      },
+      {
+        "direction": "overprediction",
+        "folds": [
+          0,
+          2,
+          3
+        ],
+        "quantity": "delay_band_4_given_age_4",
+        "regime": "A"
+      },
+      {
+        "direction": "overprediction",
+        "folds": [
+          0,
+          1,
+          3,
+          4
+        ],
+        "quantity": "mark_tail",
+        "regime": "A"
+      },
+      {
+        "direction": "overprediction",
+        "folds": [
+          0,
+          1
+        ],
+        "quantity": "age_band_1",
+        "regime": "B"
+      },
+      {
+        "direction": "overprediction",
+        "folds": [
+          1,
+          4
+        ],
+        "quantity": "delay_band_4_given_age_3",
+        "regime": "B"
+      },
+      {
+        "direction": "negative",
+        "folds": [
+          1,
+          4
+        ],
+        "quantity": "mark_pit_lag1",
+        "regime": "B"
+      },
+      {
+        "direction": "overprediction",
+        "folds": [
+          0,
+          3
+        ],
+        "quantity": "age_band_7",
+        "regime": "C"
+      },
+      {
+        "direction": "underprediction",
+        "folds": [
+          0,
+          3
+        ],
+        "quantity": "delay_band_4_given_age_5",
+        "regime": "C"
+      },
+      {
+        "direction": "overprediction",
+        "folds": [
+          0,
+          3
+        ],
+        "quantity": "delay_band_5_given_age_5",
+        "regime": "C"
+      },
+      {
+        "direction": "underprediction",
+        "folds": [
+          0,
+          1,
+          3
+        ],
+        "quantity": "delay_band_7_given_age_8",
+        "regime": "C"
+      },
+      {
+        "direction": "overprediction",
+        "folds": [
+          0,
+          1,
+          3
+        ],
+        "quantity": "delay_band_8_given_age_8",
+        "regime": "C"
+      },
+      {
+        "direction": "overprediction",
+        "folds": [
+          0,
+          1,
+          3,
+          4
+        ],
+        "quantity": "empty",
+        "regime": "C"
+      },
+      {
+        "direction": "overprediction",
+        "folds": [
+          0,
+          1,
+          4
+        ],
+        "quantity": "mark_tail",
+        "regime": "C"
+      }
+    ],
+    "log_by_generating_regime": {
+      "A": -0.7589693176475539,
+      "B": -1.2138395429386069,
+      "C": -0.3086524848625788
+    }
+  }
+}
