@@ -94,3 +94,40 @@ def test_audit_requires_completed_traces_before_assessing_selection(tmp_path):
 
     with pytest.raises(FileNotFoundError):
         audit(tmp_path)
+
+
+def test_audit_rejects_mislabelled_prediction_records_even_with_updated_digest(
+    tmp_path,
+):
+    from shutil import copytree
+
+    from publication_delay.audit import audit
+    from publication_delay.panel import STUDY
+    from telemetry_sufficiency.custody import file_hash, read, save
+
+    folder = copytree(STUDY / "panel", tmp_path / "panel")
+    assert audit(folder) == read(STUDY / "audit.json")
+    row = folder / "D2-12.json"
+    data = read(row)
+    data["records"][-1][1] = "A"
+    save(row, data)
+    receipt = read(folder / "summary.json")
+    receipt["evidence"][row.name] = file_hash(row)
+    save(folder / "summary.json", receipt)
+    with pytest.raises(ValueError, match="alignment"):
+        audit(folder)
+
+
+def test_audit_rejects_partial_digest_inventory(tmp_path):
+    from shutil import copytree
+
+    from publication_delay.audit import audit
+    from publication_delay.panel import STUDY
+    from telemetry_sufficiency.custody import read, save
+
+    folder = copytree(STUDY / "panel", tmp_path / "panel")
+    receipt = read(folder / "summary.json")
+    del receipt["evidence"]["D2-27.json"]
+    save(folder / "summary.json", receipt)
+    with pytest.raises(ValueError, match="inventory"):
+        audit(folder)

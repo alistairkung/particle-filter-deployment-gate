@@ -1,6 +1,10 @@
 # Can a regime-specific model improve publication-delay inference?
 
-[Prospective amendment](PLAN.md) · [Known-state estimates](known/summary.json) · [Calibration and coefficients](report/APPENDIX.md) · [Sequential panel](panel/summary.json) · [Audit](audit.json) · [Reproduction](REPRODUCE.md)
+**Retain D0.** Separate ordinal regressions improved the held-out publication-delay score in all three regimes. They also improved the average sequential score, but the revised filter exceeded the prespecified particle-count tolerance under elevated demand. The improvement in observation modelling did not establish a reliable replacement for the current filter.
+
+This is a subsequent development-only investigation. The prior closeout and validation verdicts stand. The 300 independent histories remain ungenerated and unaccessed. No methods have been released for evaluation.
+
+[Prospective amendment](PLAN.md) · [Known-state estimates](known/summary.json) · [Calibration and coefficients](report/APPENDIX.md) · [Sequential panel](panel/summary.json) · [Audit](audit.json) · [Reproduction](REPRODUCE.md) · [Independent reviews](REVIEWS.md)
 
 ## Known-state comparison
 
@@ -80,3 +84,24 @@ D2 corrected B1 and B6 while losing B3. Mean P(B) on B histories rose from .579 
 | Resampling events | 33 → 35 | 50 → 50 | 36 → 35 |
 
 No true-regime support was lost after onset. Both filters completed without a reconstruction fallback. Low C ancestry and occasional highly concentrated weights remain a concern. The panel took 309.5 s including 26.4 s setup with six workers. Summed worker times were 841.4 s and 813.4 s, with peak worker RSS of 252.4 and 265.8 MiB, respectively. D2 advanced provisionally to numerical validation.
+
+## Why the investigation stopped
+
+The [#16 procedure](../issue-16/bounded/PLAN.md) paired four filter seeds on each of the same 36 histories. At 120 s half-life, increasing the count from 1,024 to 2,048 must change **each** regime probability by at most .030 RMS and mean work by at most 10 ms RMS within **each** condition. All 288 runs completed.
+
+| Condition | RMS P(A) | RMS P(B) | RMS P(C) | RMS work, ms | Decision |
+|---|---:|---:|---:|---:|---|
+| A | .00267 | .00267 | .00000 | 1.15 | Pass |
+| B | **.03519** | **.03519** | .00000 | 4.17 | Fail |
+| C | <.00001 | <.00001 | <.00001 | 1.74 | Pass |
+| Pooled | .02038 | .02038 | <.00001 | 2.69 | Descriptive |
+
+The B failure is one A/B trade-off. C had zero cut mass on all 48 B runs at each count. P(B) RMS disagreement was .00655 at −30 s and .03519 at the cut. Histories B1, B3 and B10 contributed 30.0%, 16.3% and 14.4% of squared cut disagreement. No history was excluded. RMS within-history SD of P(B) fell from .03641 to .01883. The paired change determines the decision, even with lower seed dispersion at 2,048. Every true condition retained cut support and no reconstruction fell back.
+
+The [state run](state/convergence.json) took 1,488.4 s with six workers, including 24.0 s of setup. Filtering took 468.7 s at 1,024 and 995.1 s at 2,048. Peak worker RSS was 264.0 and 333.0 MiB respectively. The parent peaked at 247.7 MiB. The [trace audit](state-audit.json) reconstructs the changes from the saved cuts and checks ancestry, resampling and support.
+
+The original D0 [state comparison](../issue-16/bounded/README.md) passed at .0276 in B. Its earlier failures and [forecast-budget result](../issue-16/forecast-budget/README.md) stand. D2 failed the first required numerical check, so the 256 versus 512 pair test, coupled forecast sensitivity and repeat of [#17](../issue-17/README.md) were not run. **D2's effect on incremental-risk forecasting is unknown.** No count, half-life, regularisation or model adjustment followed the failure.
+
+## Suggested academic report amendment
+
+Add a short subsequent development study after the existing validation findings. Explain the regime-specific slope and threshold hypothesis, the matched five-fold gains and the residual sparse tails. Report the B classification change alongside the weaker sequential B delay score, slightly higher overall work RMSE and failed B stability test. Keep the original D0 forecasting table and its inconclusive verdict. State explicitly that the new likelihood produced no forecasting result and the independent population remains untouched. The report, presentation and recordings have been left unchanged.

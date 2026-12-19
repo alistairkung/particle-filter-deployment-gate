@@ -15,7 +15,7 @@ export PYTHONPATH=.
 export VECLIB_MAXIMUM_THREADS=1 OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1
 export MKL_NUM_THREADS=1 BLIS_NUM_THREADS=1 NUMEXPR_NUM_THREADS=1
 out=$(mktemp -d)
-export MPLCONFIGDIR="$out/mpl"
+export MPLCONFIGDIR="$out/mpl" XDG_CACHE_HOME="$out/cache"
 python -m particle_filter.validation.teacher_validation "$out/teacher" --workers 2 --cache-fits
 python -m publication_delay.known "$out/teacher" "$out/known"
 python -m publication_delay.reporting "$out/report" --include-panel
@@ -32,3 +32,32 @@ The figures and panel deliberately read the **committed** [known-state distribut
 * Paired known-state contrasts share 10,000 whole-history draws within each fold and assigned condition using NumPy PCG64 seed 57012501. The reference flag procedure uses 2,000 replicates and 570120261 + fold. Randomised delay residuals use the same uniforms for all candidates, seeded with the two-integer sequence `[57012502, fold]`.
 * Sequential filters use the saved #17 slot draws from 570112. Mark and pending PIT checks use `[570112, slot_seed, 1]`. The paired delay interval uses the separate seed 57012503 and 10,000 resamples of 12 complete histories in each condition.
 * For comparability the original sequential flag calculation uses 570112 + fold. Fold zero starts with the same PCG64 sequence as the slot allocator seeded with `[570112, 0]`. The additional descriptive audit uses a separate PCG64 seed per fold, the SHA-256 digest of UTF-8 `570125/sequential-audit/{fold}` read as an unsigned big-endian integer. Both flag results are retained. Neither flag stream determines the paired gain interval.
+
+## Paired particle-count comparison
+
+The sequential audit passed for D2. The following commands verify the committed audit, refit the unchanged components and run only the two specified counts. The numerical stage uses the four original #16 draws per history (`Panel.seeds("filter", 4)` with master 5701012), checked against the saved seed matrix. The first dimension of the state arrays is assigned condition A/B/C, followed by 12 histories, four repeats and the three probabilities plus work in seconds. For each count, arrays of 144 traces follow that same order.
+
+```sh
+python -m publication_delay.numerics "$out/state"
+python -m publication_delay.state_audit "$out/state" > "$out/state-audit.json"
+```
+
+The original [trace checks](../issue-16/analyse.py) verify the saved states, resampling, ancestry, particle counts and mass. Compare the state and step JSON files byte for byte. The receipt hash in the audit depends on runtime. The B probability change exceeded .030, which terminates the investigation before any forecast runs.
+
+## Verify without refitting
+
+```sh
+export PYTHONPATH=.
+export VECLIB_MAXIMUM_THREADS=1 OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1
+export MKL_NUM_THREADS=1 BLIS_NUM_THREADS=1 NUMEXPR_NUM_THREADS=1
+out=$(mktemp -d)
+export MPLCONFIGDIR="$out/mpl" XDG_CACHE_HOME="$out/cache"
+study=particle_filter/results/issue-25
+python -m publication_delay.audit "$study/panel" "$out/review.json"
+cmp "$study/audit.json" "$out/review.json"
+python -m publication_delay.state_audit "$study/state" > "$out/check.json"
+cmp "$study/state-audit.json" "$out/check.json"
+python -m publication_delay.reporting "$out/figures" --include-panel
+diff -qr "$study/report" "$out/figures"
+python -m pytest -q publication_delay/tests
+```
