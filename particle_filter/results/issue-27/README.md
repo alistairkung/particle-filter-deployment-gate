@@ -1,5 +1,11 @@
 # Independent prediction of incremental breach risk
 
+**Completed on 19 December 2026.** The separately authorised evaluation covered all 300 independent histories. Superiority over temporal regression remained inconclusive. [Final findings](independent/README.md) · [Tables](independent/tables/results.md) · [Verification without replay](../../../docs/RESEARCH_VERIFICATION.md) · [Research summary](../../../docs/FINAL_RESEARCH_SUMMARY.md)
+
+## Historical preparation record
+
+The text below records the position at the [approved freeze](https://github.com/alistairkung/particle-filter-deployment-gate/tree/a7b09f2c1bba06afc1f43e32e509f3ca3ff808a5). Its approval and execution instructions applied before the completed run.
+
 **Preparation only · Separate execution approval required.** No independent particle-filter history, evaluation outcome or seed inventory has been generated or accessed. No independent predictive verdict exists. The study asks whether the full D2 procedure improves signed incremental breach-risk prediction over temporal logistic regression given the same permitted outbox observations.
 
 | Decision or evidence | Where to check |
